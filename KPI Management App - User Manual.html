@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPI Management App - User Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 1000px;
+            overflow-y: auto;
+            max-height: calc(100vh - 40px);
+        }
+        
+        .toc-panel {
+            width: 280px;
+            background: #2d3748;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            color: white;
+            position: sticky;
+            top: 0;
+            height: fit-content;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+        
+        .toc-panel h2 {
+            color: #fbbf24;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #fbbf24;
+            padding-bottom: 10px;
+        }
+        
+        .toc-item {
+            background: #374151;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toc-item:hover {
+            background: #4b5563;
+            transform: translateX(5px);
+        }
+        
+        .toc-item.login { border-color: #3b82f6; }
+        .toc-item.home { border-color: #10b981; }
+        .toc-item.add-edit { border-color: #f59e0b; }
+        .toc-item.dashboard { border-color: #a855f7; }
+        .toc-item.concepts { border-color: #ec4899; }
+        .toc-item.tasks { border-color: #0ea5e9; }
+        .toc-item.troubleshooting { border-color: #ef4444; }
+        
+        .toc-item-icon {
+            font-size: 18px;
+            margin-right: 8px;
+        }
+        
+        .toc-item-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+        
+        h1 {
+            color: #1e40af;
+            font-size: 32px;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #3b82f6;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid;
+        }
+        
+        .section.login { 
+            background: #eff6ff; 
+            border-color: #3b82f6; 
+        }
+        
+        .section.home { 
+            background: #f0fdf4; 
+            border-color: #10b981; 
+        }
+        
+        .section.add-edit { 
+            background: #fef3c7; 
+            border-color: #f59e0b; 
+        }
+        
+        .section.dashboard { 
+            background: #fae8ff; 
+            border-color: #a855f7; 
+        }
+        
+        .section.concepts { 
+            background: #fce7f3; 
+            border-color: #ec4899; 
+        }
+        
+        .section.tasks { 
+            background: #e0f2fe; 
+            border-color: #0ea5e9; 
+        }
+        
+        .section.troubleshooting { 
+            background: #fee2e2; 
+            border-color: #ef4444; 
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .section-icon {
+            font-size: 36px;
+            line-height: 1;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .section.login .section-title { color: #1e40af; }
+        .section.home .section-title { color: #047857; }
+        .section.add-edit .section-title { color: #d97706; }
+        .section.dashboard .section-title { color: #7e22ce; }
+        .section.concepts .section-title { color: #be185d; }
+        .section.tasks .section-title { color: #0369a1; }
+        .section.troubleshooting .section-title { color: #b91c1c; }
+        
+        .subsection {
+            margin: 20px 0;
+        }
+        
+        .subsection-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subsection-icon {
+            font-size: 20px;
+        }
+        
+        .content-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            padding-left: 40px;
+            position: relative;
+            margin: 15px 0;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #3b82f6;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .highlight-box {
+            background: #fef9c3;
+            border-left: 4px solid #eab308;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .rating-scale {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .rating-item {
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .rating-5 { background: #d1fae5; color: #047857; }
+        .rating-4 { background: #dbeafe; color: #1e40af; }
+        .rating-3 { background: #fef3c7; color: #d97706; }
+        .rating-2 { background: #fed7aa; color: #c2410c; }
+        .rating-1 { background: #fecaca; color: #b91c1c; }
+        .rating-0 { background: #fee2e2; color: #991b1b; }
+        
+        .formula-box {
+            background: #1e293b;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        strong {
+            color: #1f2937;
+        }
+        
+        .color-green { color: #047857; font-weight: 600; }
+        .color-red { color: #dc2626; font-weight: 600; }
+        .color-gray { color: #6b7280; font-weight: 600; }
+        
+                    @media (max-width: 1200px) {
+            body {
+                flex-direction: column-reverse;
+            }
+            
+            .toc-panel {
+                width: 100%;
+                position: relative;
+                max-height: none;
+            }
+            
+            .main-content {
+                max-height: none;
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h1>📊 KPI Management App</h1>
+        <p class="subtitle">User Manual - Quick Reference Guide</p>
+        
+        <!-- LOGIN & ACCESS -->
+        <div class="section login" id="section-login">
+            <div class="section-header">
+                <span class="section-icon">🔐</span>
+                <h2 class="section-title">LOGIN & ACCESS</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">👤</span>
+                        User Types
+                    </div>
+                    <ul>
+                        <li><strong>Regular Users:</strong> View and manage only your own KPIs</li>
+                        <li><strong>Administrators:</strong> Access and manage any user's data</li>
+                        <li>Admin permissions pre-configured by system administrator</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HOME SCREEN -->
+        <div class="section home" id="section-home">
+            <div class="section-header">
+                <span class="section-icon">🏠</span>
+                <h2 class="section-title">HOME SCREEN</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">📋</span>
+                        Recent Entries View
+                    </div>
+                    <ul>
+                        <li>Latest KPI entries load automatically on login</li>
+                        <li><span class="color-green">Green text:</span> Performance meets or exceeds target</li>
+                        <li><span class="color-red">Red text:</span> Performance below target</li>
+                        <li><span class="color-gray">Gray text:</span> No data entered yet</li>
+                        <li>Helpful message displays when list is empty</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">👥</span>
+                        User Selection (Admin Only)
+                    </div>
+                    <ul>
+                        <li>Dropdown menu to select any user</li>
+                        <li>View and manage KPIs for selected user</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">⚡</span>
+                        Quick Actions
+                    </div>
+                    <ul>
+                        <li><strong>Add New Entry:</strong> Create new KPI records for any period</li>
+                        <li><strong>Refresh Data:</strong> Reload latest information from database</li>
+                        <li><strong>Edit:</strong> Click Edit button on any entry to modify</li>
+                        <li><strong>Delete:</strong> Click trash icon to remove (requires confirmation)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ADD/EDIT KPI ENTRIES -->
+        <div class="section add-edit" id="section-add-edit">
+            <div class="section-header">
+                <span class="section-icon">✏️</span>
+                <h2 class="section-title">ADD/EDIT KPI ENTRIES</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🎯</span>
+                        Step-by-Step Process
+                    </div>
+                    
+                    <ol class="step-list">
+                        <li>
+                            <strong>Select Filters</strong><br>
+                            Choose Master KPI (or "Select All"), Month, and Year
+                        </li>
+                        <li>
+                            <strong>Load KPIs</strong><br>
+                            Click "Load KPIs" button to display entry form
+                        </li>
+                        <li>
+                            <strong>Enter Data</strong><br>
+                            Fill in Budget (target) and Performance (actual) values
+                        </li>
+                        <li>
+                            <strong>Add Remarks</strong><br>
+                            Optional: Add notes or explanations
+                        </li>
+                        <li>
+                            <strong>Save</strong><br>
+                            Click "Save All KPIs" to store data
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">⚠️</span>
+                        Data Entry Rules
+                    </div>
+                    <ul>
+                        <li><strong>Budget:</strong> Can be 0 or any positive number</li>
+                        <li><strong>Performance:</strong> Can be any number including negative values</li>
+                        <li><strong>Percentages:</strong> Enter numbers only (e.g., type "85" for 85%)</li>
+                        <li>System auto-formats percentage display</li>
+                        <li>Red borders indicate missing or invalid data</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🔄</span>
+                        Edit Mode
+                    </div>
+                    <ul>
+                        <li>Click <strong>Edit</strong> button on any Home screen entry</li>
+                        <li>System pre-fills all existing data automatically</li>
+                        <li>Modify any fields as needed</li>
+                        <li>Click <strong>Save</strong> to update (no duplicates created)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PERFORMANCE DASHBOARD -->
+        <div class="section dashboard" id="section-dashboard">
+            <div class="section-header">
+                <span class="section-icon">📈</span>
+                <h2 class="section-title">PERFORMANCE DASHBOARD</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🎛️</span>
+                        Access & Navigation
+                    </div>
+                    <ul>
+                        <li>Click "📊 Performance Dashboard" button from Home screen</li>
+                        <li>Use Month/Year/User filters to view specific periods</li>
+                        <li>Click Refresh button to recalculate all metrics</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">📊</span>
+                        Summary Metrics (Top Cards)
+                    </div>
+                    <ul>
+                        <li><strong>Total KPIs:</strong> Number of KPIs assigned to you</li>
+                        <li><strong>Updated KPIs:</strong> KPIs completed for selected period</li>
+                        <li><strong>Completion %:</strong> Progress indicator (Updated/Total)</li>
+                        <li><strong>User Rating:</strong> Overall score from 0-5 scale</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🔢</span>
+                        Detailed KPI Table
+                    </div>
+                    <ul>
+                        <li><strong>Weightage:</strong> Importance percentage of each KPI</li>
+                        <li><strong>Budget:</strong> Target value set for period</li>
+                        <li><strong>Performance:</strong> Actual achievement</li>
+                        <li><strong>Ratio %:</strong> Performance divided by Budget (×100)</li>
+                        <li><strong>User Rate:</strong> Score 0-5 based on ratio achieved</li>
+                        <li><strong>Contribution:</strong> Rate × Weightage (impact on final rating)</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">⭐</span>
+                        Rating Scale
+                    </div>
+                    <div class="rating-scale">
+                        <div class="rating-item rating-5">Rate 5: > 114% (Excellent)</div>
+                        <div class="rating-item rating-4">Rate 4: 104% - 114% (Good)</div>
+                        <div class="rating-item rating-3">Rate 3: 95% - 104% (Fair)</div>
+                        <div class="rating-item rating-2">Rate 2: 85% - 95% (Below Target)</div>
+                        <div class="rating-item rating-1">Rate 1: ≤ 85% (Poor)</div>
+                        <div class="rating-item rating-0">Rate 0: N/A or Negative (No Data)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KEY CONCEPTS -->
+        <div class="section concepts" id="section-concepts">
+            <div class="section-header">
+                <span class="section-icon">💡</span>
+                <h2 class="section-title">KEY CONCEPTS</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🎯</span>
+                        KPI Direction
+                    </div>
+                    <ul>
+                        <li><strong>Higher is Better:</strong> KPIs where increased values indicate better performance (e.g., Sales, Revenue)</li>
+                        <li><strong>Lower is Better:</strong> KPIs where decreased values indicate better performance (e.g., Costs, Absenteeism)</li>
+                        <li>System automatically applies correct logic based on KPI Direction setting</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🔢</span>
+                        Data Types
+                    </div>
+                    <ul>
+                        <li><strong>Number:</strong> Regular values (e.g., 120,000)</li>
+                        <li><strong>Percentage:</strong> Auto-formats with % (e.g., 85.00%)</li>
+                        <li>Both calculate ratings the same way</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🧮</span>
+                        Rating Calculation
+                    </div>
+                    <div class="formula-box">
+                        Final Rating = Σ (Each KPI Rate × Its Weightage)
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Example:</strong> If KPI has Rate 5 and Weightage 0.20, it contributes 1.0 to your final rating (5 × 0.20 = 1.0)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COMMON TASKS -->
+        <div class="section tasks" id="section-tasks">
+            <div class="section-header">
+                <span class="section-icon">✅</span>
+                <h2 class="section-title">COMMON TASKS</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">📝</span>
+                        Add Monthly KPIs
+                    </div>
+                    <ol class="step-list">
+                        <li>Home → Click "Add New Entry"</li>
+                        <li>Select month and year → Click "Load KPIs"</li>
+                        <li>Enter budget and performance for all KPIs</li>
+                        <li>Click "Save All KPIs"</li>
+                    </ol>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">✏️</span>
+                        Update Existing Entry
+                    </div>
+                    <ol class="step-list">
+                        <li>Home → Locate the entry</li>
+                        <li>Click "Edit" button</li>
+                        <li>Modify values as needed</li>
+                        <li>Click "Save All KPIs"</li>
+                    </ol>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">📊</span>
+                        Check Performance
+                    </div>
+                    <ol class="step-list">
+                        <li>Click "📊 Performance Dashboard"</li>
+                        <li>Select desired month and year</li>
+                        <li>View rating and detailed breakdown</li>
+                        <li>Review contribution of each KPI</li>
+                    </ol>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">🗑️</span>
+                        Delete Entry
+                    </div>
+                    <ol class="step-list">
+                        <li>Home → Locate the entry</li>
+                        <li>Click trash icon</li>
+                        <li>Read confirmation dialog</li>
+                        <li>Click "Yes, Delete" to confirm</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TROUBLESHOOTING -->
+        <div class="section troubleshooting" id="section-troubleshooting">
+            <div class="section-header">
+                <span class="section-icon">🔧</span>
+                <h2 class="section-title">TROUBLESHOOTING</h2>
+            </div>
+            
+            <div class="content-box">
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">❌</span>
+                        Common Issues & Solutions
+                    </div>
+                    <ul>
+                        <li><strong>Gallery is blank:</strong> Click "Refresh Data" button or reload screen</li>
+                        <li><strong>Can't save data:</strong> Check all fields have valid values (look for red borders)</li>
+                        <li><strong>Wrong rating displayed:</strong> Verify Budget and Performance values are correct</li>
+                        <li><strong>Duplicate entries appearing:</strong> Always use Edit mode instead of creating new entry</li>
+                        <li><strong>Percentage not formatting:</strong> Enter number only (85, not 85%)</li>
+                        <li><strong>Budget shows N/A:</strong> Budget value is 0 or blank - system cannot calculate rate without target</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">ℹ️</span>
+                        Important Notes
+                    </div>
+                    <ul>
+                        <li>All data saves to SharePoint (permanent storage)</li>
+                        <li>System automatically prevents duplicate entries</li>
+                        <li>Calculations update in real-time</li>
+                        <li>Browser autofill may cause issues (manually clear if needed)</li>
+                        <li>Budget = 0 displays "N/A" and Rate 0 (cannot rate without target)</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">
+                        <span class="subsection-icon">📞</span>
+                        Support
+                    </div>
+                    <div class="highlight-box">
+                        Contact your system administrator for access issues, permission problems, or technical difficulties.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- QUICK NAVIGATION PANEL -->
+    <div class="toc-panel">
+        <h2>🧭 Quick Navigation</h2>
+        
+        <a href="#section-login" style="text-decoration: none;">
+            <div class="toc-item login">
+                <span class="toc-item-icon">🔐</span>
+                <span class="toc-item-text">Login & Access</span>
+            </div>
+        </a>
+        
+        <a href="#section-home" style="text-decoration: none;">
+            <div class="toc-item home">
+                <span class="toc-item-icon">🏠</span>
+                <span class="toc-item-text">Home Screen</span>
+            </div>
+        </a>
+        
+        <a href="#section-add-edit" style="text-decoration: none;">
+            <div class="toc-item add-edit">
+                <span class="toc-item-icon">✏️</span>
+                <span class="toc-item-text">Add/Edit KPI Entries</span>
+            </div>
+        </a>
+        
+        <a href="#section-dashboard" style="text-decoration: none;">
+            <div class="toc-item dashboard">
+                <span class="toc-item-icon">📈</span>
+                <span class="toc-item-text">Performance Dashboard</span>
+            </div>
+        </a>
+        
+        <a href="#section-concepts" style="text-decoration: none;">
+            <div class="toc-item concepts">
+                <span class="toc-item-icon">💡</span>
+                <span class="toc-item-text">Key Concepts</span>
+            </div>
+        </a>
+        
+        <a href="#section-tasks" style="text-decoration: none;">
+            <div class="toc-item tasks">
+                <span class="toc-item-icon">✅</span>
+                <span class="toc-item-text">Common Tasks</span>
+            </div>
+        </a>
+        
+        <a href="#section-troubleshooting" style="text-decoration: none;">
+            <div class="toc-item troubleshooting">
+                <span class="toc-item-icon">🔧</span>
+                <span class="toc-item-text">Troubleshooting</span>
+            </div>
+        </a>
+    </div>
+</body>
+</html>
